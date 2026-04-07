@@ -6,7 +6,12 @@ export async function initOCR() {
   if (aiClient) return aiClient;
   
   // Using the API Key provided by the user
-  const apiKey = "AIzaSyBfnqjIXCZod1kelEJSE44KcRkc2QvUCwE";
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  
+  if (!apiKey) {
+    console.error("VITE_GEMINI_API_KEY is not defined in environment variables.");
+    return null;
+  }
   
   aiClient = new GoogleGenAI({ apiKey });
   return aiClient;
